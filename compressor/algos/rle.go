@@ -1,9 +1,12 @@
 package algos
 
 import (
+	"errors"
 	"fmt"
 	"strconv"
 )
+
+var InvalidInputError = errors.New("invalid input")
 
 func RleCompress(input string) (string, error) {
 	var prev uint8
@@ -12,19 +15,22 @@ func RleCompress(input string) (string, error) {
 
 	var i int
 	for i < len(input) {
-		if input[i] == prev {
+		_, err := strconv.Atoi(string(input[i]))
+		if err == nil {
+			return "", InvalidInputError
+		} else if input[i] == prev {
 			curCount++
 		} else {
 			if curCount > 1 {
-				out += fmt.Sprintf("%d%c", curCount, prev)
+				out += fmt.Sprintf("%d%c", curCount, input[i])
+			} else {
+				out += string(input[i])
 			}
 			curCount = 1
-			out += string(input[i])
 		}
 		prev = input[i]
 		i++
 	}
-	fmt.Println(curCount)
 
 	if curCount > 1 {
 		out += strconv.Itoa(curCount)
