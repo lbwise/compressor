@@ -1,60 +1,58 @@
 package algos
 
-import (
-	"github.com/spf13/pflag"
-)
-
 type CompressionAlgorithm interface {
-	pflag.Value
 	Compress(input []byte) ([]byte, error)
 	Decompress(input []byte) ([]byte, error)
 }
 
 type AlgoConfig struct{}
 
-func NewCompressionAlgo(algo string, config AlgoConfig) CompressionAlgorithm {
+func NewAlgoConfig() *AlgoConfig {
+	return &AlgoConfig{}
+}
+
+func NewCompressionAlgo(algo AlgoType, config *AlgoConfig) CompressionAlgorithm {
 	switch algo {
-	case "RLE":
+	case RLEType:
 		return &RLE{}
-	case "LZW":
+	case LZWType:
 		return &LZW{}
 	default:
 		return &GZIP{}
 	}
-
 }
 
-//func (ca CompressionAlgorithm) String() string {
-//	switch *ca {
-//	case RLE:
-//		return "RLE"
-//	case LZW:
-//		return "LZW"
-//	default:
-//		return "GZIP"
-//	}
-//}
+func (at *AlgoType) String() string {
+	switch *at {
+	case RLEType:
+		return "RLE"
+	case LZWType:
+		return "LZW"
+	default:
+		return "GZIP"
+	}
+}
 
-//func (ca *CompressionAlgorithm) Set(v string) error {
-//	switch v {
-//	case "gzip":
-//		*ca = GZIP
-//	case "lzw":
-//		*ca = LZW
-//	default:
-//		*ca = RLE
-//	}
-//	return nil
-//}
+type AlgoType int
 
-//func (ca *CompressionAlgorithm) Type() string {
-//	return "compression algorithm"
-//}
-//
-//type AlgoType int
-//
-//const (
-//	RLE AlgoType = iota
-//	LZW
-//	GZIP
-//)
+func (at *AlgoType) Set(v string) error {
+	switch v {
+	case "gzip":
+		*at = GZIPType
+	case "lzw":
+		*at = LZWType
+	default:
+		*at = RLEType
+	}
+	return nil
+}
+
+func (at *AlgoType) Type() string {
+	return "compression algorithm"
+}
+
+const (
+	RLEType AlgoType = iota
+	LZWType
+	GZIPType
+)

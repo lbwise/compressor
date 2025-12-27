@@ -63,15 +63,3 @@ func (*RLE) Decompress(input []byte) ([]byte, error) {
 
 	return []byte(out), nil
 }
-
-func (a *RLE) Set(v string) error {
-	return nil
-}
-
-func (*RLE) String() string {
-	return "RLE"
-}
-
-func (*RLE) Type() string {
-	return "compression algorithm"
-}
