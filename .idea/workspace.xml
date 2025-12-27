@@ -5,18 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="615e6a1b-4ec9-4628-905f-85eedeadc8e8" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/compressor/algos/gzip.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/compressor/algos/gzip_test.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/compressor/algos/lzw.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/compressor/algos/lzw_test.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/compressor/algos/rle.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/compressor/algos/rle_test.go" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/compressor/cmd/sc.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/compress.go" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/compress_test.go" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/go.mod" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/go.sum" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/compressor/cmd/sc.go" beforeDir="false" afterPath="$PROJECT_DIR$/compressor/cmd/sc.go" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/main.go" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />

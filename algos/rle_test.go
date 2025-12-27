@@ -14,18 +14,20 @@ func TestRleCompress(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		actual, err := RleCompress(tt.input)
+		a := new(RLE)
+		actual, err := a.Compress([]byte(tt.input))
 		if err != nil {
 			t.Errorf("Unable to compress input: %s", err)
-		} else if actual != tt.want {
+		} else if string(actual) != tt.want {
 			t.Errorf("Expected %s, got %s\n", tt.want, actual)
 		}
 	}
 }
 
 func TestInvalidInputRleCompress(t *testing.T) {
+	a := new(RLE)
 	input := "ab3d3bdbs3a3dfs"
-	_, err := RleCompress(input)
+	_, err := a.Compress([]byte(input))
 	if err == nil {
 		t.Errorf("Input: %s, should return an error", input)
 	} else if !errors.Is(err, InvalidInputError) {
@@ -41,11 +43,13 @@ func TestRleDecompress(t *testing.T) {
 		{"", ""},
 	}
 
+	a := new(RLE)
+
 	for _, tt := range tests {
-		actual, err := RleDecompress(tt.input)
+		actual, err := a.Decompress([]byte(tt.input))
 		if err != nil {
 			t.Errorf("Unable to decompress input: %s", err)
-		} else if actual != tt.want {
+		} else if string(actual) != tt.want {
 			t.Errorf("Expected %s, got %s\n", tt.want, actual)
 		}
 	}

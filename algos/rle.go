@@ -8,23 +8,27 @@ import (
 
 var InvalidInputError = errors.New("invalid input")
 
-func RleCompress(input string) (string, error) {
+type RLE struct {
+}
+
+func (*RLE) Compress(input []byte) ([]byte, error) {
 	var prev uint8
 	var curCount int
 	out := ""
 
 	var i int
 	for i < len(input) {
-		_, err := strconv.Atoi(string(input[i]))
+		char := rune(input[i])
+		_, err := strconv.Atoi(string(char))
 		if err == nil {
-			return "", InvalidInputError
+			return nil, InvalidInputError
 		} else if input[i] == prev {
 			curCount++
 		} else {
 			if curCount > 1 {
-				out += fmt.Sprintf("%d%c", curCount, input[i])
+				out += fmt.Sprintf("%d%c", curCount, char)
 			} else {
-				out += string(input[i])
+				out += string(char)
 			}
 			curCount = 1
 		}
@@ -36,14 +40,16 @@ func RleCompress(input string) (string, error) {
 		out += strconv.Itoa(curCount)
 	}
 
-	return out, nil
+	return []byte(out), nil
 }
 
-func RleDecompress(input string) (string, error) {
+func (*RLE) Decompress(input []byte) ([]byte, error) {
 	var prev rune
 	out := ""
 
-	for _, curChar := range input {
+	for _, curByte := range input {
+		curChar := rune(curByte)
+
 		count, invalidInt := strconv.Atoi(string(curChar))
 		if invalidInt == nil {
 			for i := 0; i < count-1; i++ {
@@ -55,5 +61,17 @@ func RleDecompress(input string) (string, error) {
 		prev = curChar
 	}
 
-	return out, nil
+	return []byte(out), nil
+}
+
+func (a *RLE) Set(v string) error {
+	return nil
+}
+
+func (*RLE) String() string {
+	return "RLE"
+}
+
+func (*RLE) Type() string {
+	return "compression algorithm"
 }
