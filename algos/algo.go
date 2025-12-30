@@ -1,5 +1,7 @@
 package algos
 
+import "fmt"
+
 type CompressionAlgorithm interface {
 	Compress(input []byte) ([]byte, error)
 	Decompress(input []byte) ([]byte, error)
@@ -41,8 +43,10 @@ func (at *AlgoType) Set(v string) error {
 		*at = GZIPType
 	case "lzw":
 		*at = LZWType
-	default:
+	case "rle":
 		*at = RLEType
+	default:
+		return fmt.Errorf("unknown algo type - %s", v)
 	}
 	return nil
 }
