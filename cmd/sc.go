@@ -10,6 +10,7 @@ import (
 	"os"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/lbwise/learning/compressor/algos"
 	"github.com/spf13/cobra"
@@ -42,11 +43,15 @@ to quickly create a Cobra application.`,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		algo := algos.NewCompressionAlgo(algoType, algos.NewAlgoConfig())
 
+		var fileName string
 		var r io.Reader
 		if inlineInput {
 			r = strings.NewReader(args[0])
+			time := strings.Join(strings.Split(time.Now().String()[:19], " "), "-")
+			fileName = fmt.Sprintf("inline-comp-%s", time)
 		} else {
-			f, err := os.OpenFile(fmt.Sprintf("./out/%s.txt", args[0]), os.O_RDONLY, 0666)
+			fileName = args[0]
+			f, err := os.OpenFile(fmt.Sprintf("./out/%s.txt", fileName), os.O_RDONLY, 0666)
 			if err != nil {
 				return err
 			}
@@ -58,7 +63,7 @@ to quickly create a Cobra application.`,
 		if inlineOutput {
 			w = os.Stdout
 		} else {
-			f, err := os.Create(fmt.Sprintf("./out/%s.%s", args[0], strings.ToLower(algoType.String())))
+			f, err := os.Create(fmt.Sprintf("./out/%s.%s", fileName, strings.ToLower(algoType.String())))
 			if err != nil {
 				return err
 			}
@@ -75,9 +80,9 @@ to quickly create a Cobra application.`,
 			if err != nil {
 				if err == io.EOF {
 					compRatio := float32(outSize) / float32(inSize) * 100.
-					fmt.Printf("OUT: %d bytes\n", outSize)
+					fmt.Printf("\nOUT: %d bytes\n", outSize)
 					fmt.Printf("COMP RATIO: %.2f%%\n", compRatio)
-					fmt.Printf("SAVED TO: %s.%s\n", args[0], strings.ToLower(algoType.String()))
+					fmt.Printf("SAVED TO: %s.%s\n", fileName, strings.ToLower(algoType.String()))
 					return nil
 				}
 			}
@@ -93,15 +98,6 @@ to quickly create a Cobra application.`,
 			}
 		}
 	},
-}
-
-func SaveCompression(name, content string, algo algos.CompressionAlgorithm) error {
-	err := os.WriteFile(fmt.Sprintf("./out/%s.%s", name, strings.ToLower(algoType.String())), []byte(content), 0666)
-	if err != nil {
-		return err
-	}
-
-	return nil
 }
 
 func ReadFile(name string) ([]byte, error) {
